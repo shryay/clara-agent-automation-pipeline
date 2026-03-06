@@ -1,0 +1,44 @@
+{
+  "name": "Clara Agent Pipeline - Run All Accounts",
+  "active": false,
+  "settings": {},
+  "nodes": [
+    {
+      "id": "ManualTrigger1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ExecuteCommand1",
+      "name": "Run Clara Pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "command": "cd /data/clara-agent-pipeline && python3 run_pipeline.py --skip-transcribe"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Clara Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

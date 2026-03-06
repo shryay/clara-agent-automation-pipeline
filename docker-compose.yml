@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  n8n:
+    build: .
+    container_name: clara-n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_SECURE_COOKIE=false
+      # Allow the Execute Command node (required for n8n v1+)
+      - N8N_ALLOW_EXEC=true
+      - NODE_FUNCTION_ALLOW_EXTERNAL=*
+      - NODE_FUNCTION_ALLOW_BUILTIN=*
+    volumes:
+      # Mount this repo into /data so n8n can access the pipeline and workflow JSON
+      - ./:/data
+    working_dir: /data
