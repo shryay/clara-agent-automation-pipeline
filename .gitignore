@@ -3,3 +3,5 @@ dataset/
 *.wav
 *.m4a
 
+clara-agent-pipeline/dataset/
+*.mp4
