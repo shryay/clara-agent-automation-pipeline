@@ -1,15 +1,16 @@
 {
-  "generated_at": "2026-03-06T21:12:50.827379+00:00",
+  "generated_at": "2026-03-07T07:13:53.178354+00:00",
   "total_accounts": 1,
   "summary": [
     {
       "account_id": "2026_01_14_110417_clara_product_s_personal_meeting_room",
       "pipeline_a": "error",
       "pipeline_b": "error",
-      "output_files": {},
+      "output_files": {
+        "transcript": "/data/clara-agent-pipeline/outputs/2026_01_14_110417_clara_product_s_personal_meeting_room/transcript.txt"
+      },
       "errors": [
-        "skip_transcribe set but no transcript found",
-        "Pipeline A: No transcript available at /data/clara-agent-pipeline/outputs/2026_01_14_110417_clara_product_s_personal_meeting_room/transcript.txt",
+        "Pipeline A: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download",
         "Pipeline B: v1 memo not found - Pipeline A must succeed first"
       ]
     }
@@ -20,18 +21,19 @@
       "account_name": "2026-01-14 11.04.17 Clara Product_s Personal Meeting Room",
       "source_folder": "/data/clara-agent-pipeline/dataset/2026-01-14 11.04.17 Clara Product_s Personal Meeting Room",
       "output_dir": "/data/clara-agent-pipeline/outputs/2026_01_14_110417_clara_product_s_personal_meeting_room",
-      "timestamp": "2026-03-06T21:12:50.826811+00:00",
+      "timestamp": "2026-03-07T07:08:06.337663+00:00",
       "pipeline_a": {
         "status": "error",
-        "files": {}
+        "files": {
+          "transcript": "/data/clara-agent-pipeline/outputs/2026_01_14_110417_clara_product_s_personal_meeting_room/transcript.txt"
+        }
       },
       "pipeline_b": {
         "status": "error",
         "files": {}
       },
       "errors": [
-        "skip_transcribe set but no transcript found",
-        "Pipeline A: No transcript available at /data/clara-agent-pipeline/outputs/2026_01_14_110417_clara_product_s_personal_meeting_room/transcript.txt",
+        "Pipeline A: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download",
         "Pipeline B: v1 memo not found - Pipeline A must succeed first"
       ]
     }

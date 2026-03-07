@@ -1,23 +1,20 @@
 version: "3.8"
 
-# Run Ollama on the host (ollama serve) so the container can call it via host.docker.internal.
+# Run Ollama on the host (ollama serve) so the container can call it via localhost.
+# Using network_mode: "host" avoids the need for exposing Ollama to 0.0.0.0.
 
 services:
   n8n:
     build: .
     container_name: clara-n8n
-    ports:
-      - "5678:5678"
-    extra_hosts:
-      # Let the container reach the host (for Ollama on host).
-      - "host.docker.internal:host-gateway"
+    network_mode: "host"
     environment:
       - N8N_SECURE_COOKIE=false
       - N8N_ALLOW_EXEC=true
       - NODE_FUNCTION_ALLOW_EXTERNAL=*
       - NODE_FUNCTION_ALLOW_BUILTIN=*
       # Pipeline runs inside container and must call Ollama on the host.
-      - OLLAMA_HOST=http://host.docker.internal:11434
+      - OLLAMA_HOST=http://localhost:11434
       - OLLAMA_MODEL=phi3:mini
     volumes:
       - ./:/data
