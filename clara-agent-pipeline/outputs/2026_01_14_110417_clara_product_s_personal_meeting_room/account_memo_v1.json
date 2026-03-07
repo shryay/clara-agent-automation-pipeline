@@ -1,0 +1,9 @@
+{
+  "account_id": "2026_01_14_110417_clara_product_s_personal_meeting_room",
+  "company_name": "Unknown",
+  "raw_extraction": "\nBenjamin (Barrett): Absolutely, Maria. You have my attention whenever it comes to your inquiries or even if something unexpected pops up on this end! I'll make sure everything is set with GNM and the after-hours service details are sent over today for testing before our call next Friday at two o'clock EST, assuming no prior commitments.\n\nBen: Got it noted down here - email from Ben to Barrett arrives promptly as planned! Looking forward to speaking with you on Friday then and setting up your live customer service experience \u2013 minus the friction for those looking in genuinely needing our services like Gina, who might be related customers.\n\nBen: Here are all of today's specific test call details ready just a moment ago... [pause] But that wraps it right there! I think we have everything covered and you should feel good about the service setup starting from next week as things go live. Thanks for your trust, Maria. Seeing this through together makes me confident in our readiness to support GNM's properties with exceptional after-hours customer care using AI technology!\n\nBen: I\u2019m delighted we could plan all these steps out today; testing and reassessment will be ongoing, but if there is anything else that comes up or any other details you want to iron out before then \u2013 feel free drop it my way. Enjoy the rest of your day!\n\nBen: Until Friday at two o'clock EST - have a fantastic time and I\u2019ll ensure GNM experiences seamless communication with our customers, courtesy of this dashboard walkthrough next week for Maria \u2013 just as you requested Barrett. Take care now!",
+  "questions_or_unknowns": [
+    "LLM did not return valid JSON - manual review needed"
+  ],
+  "notes": "Extraction failed - raw output stored in raw_extraction field"
+}
