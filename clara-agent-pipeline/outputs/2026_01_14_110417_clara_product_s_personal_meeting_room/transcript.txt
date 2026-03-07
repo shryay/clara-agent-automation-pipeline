@@ -1,1 +1,0 @@
-This is a sample demo call transcript for testing the Clara pipeline.

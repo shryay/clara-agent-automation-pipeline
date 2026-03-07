@@ -24,7 +24,7 @@
         300
       ],
       "parameters": {
-        "command": "cd /data/clara-agent-pipeline && python3 run_pipeline.py --skip-transcribe"
+        "command": "cd /data/clara-agent-pipeline && python3 run_pipeline.py"
       }
     }
   ],

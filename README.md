@@ -89,63 +89,47 @@ python3 run_pipeline.py --account bens_electric
 
 ---
 
-## Running via n8n + Docker
+## Running via n8n + Docker (exact steps)
 
-### 1. Start n8n with Docker Compose
+The pipeline runs **inside** the n8n container and talks to **Ollama on your host** via `host.docker.internal`. Do the following in order.
 
-From the repo root (`shry_assign/`):
+### 1. On the host: Ollama must be running
 
 ```bash
-docker compose up
+ollama pull phi3:mini
+ollama serve
 ```
 
-This starts n8n on `http://localhost:5678` and mounts the repo into `/data` inside the container.
+Leave this running. The container will call `http://host.docker.internal:11434`.
 
-> Note: The `N8N_NODES_INCLUDE` env var enables the **Execute Command** node, which is disabled by default in newer n8n versions.
+### 2. Dataset: each account folder must have a transcript
 
-### 2. Import the Workflow
+When using n8n, the container runs with `--skip-transcribe`, so it does **not** transcribe audio. Each account folder under `clara-agent-pipeline/dataset/<account_name>/` must contain at least one `.txt` file whose name contains `transcript` (e.g. `demo_transcript.txt`). Put your demo call transcript in that file. Optional: `chat.txt` for onboarding supplement.
 
-1. Open `http://localhost:5678` in your browser.
-2. Create an n8n user (first-time setup).
-3. In the top-right menu, choose **Import from file**.
-4. Select `workflows/clara-agent-pipeline-n8n.json`.
+### 3. Start n8n
 
-You should now see a workflow named **“Clara Agent Pipeline - Run All Accounts”** with:
+From the repo root run `docker compose up --build`, then open `http://localhost:5678` and sign in or create a user.
 
-- **Manual Trigger** → **Run Clara Pipeline (Execute Command)**.
+### 4. Import and run the workflow
 
-### 3. Configure the Command (if needed)
+1. In n8n, choose **Import from file** and select `workflows/clara-agent-pipeline-n8n.json`.
+2. Open the workflow and click **Execute Workflow**.
 
-The workflow uses an **Execute Command** node with:
+The workflow is named **“Clara Agent Pipeline - Run All Accounts”** with:
 
-- Command: `python3 /data/clara-agent-pipeline/run_pipeline.py`
-- Working directory: `/data`
+### 5. Check results
 
-Adjust the command if:
+The Run Clara Pipeline node runs `cd /data/clara-agent-pipeline && python3 run_pipeline.py --skip-transcribe` inside the container (with `OLLAMA_HOST` and `OLLAMA_MODEL` set). Outputs go to `clara-agent-pipeline/outputs/` on your machine.
 
-- Python is `python` instead of `python3`, or
-- Your pipeline lives at a different path inside the container.
-
-### 4. Run All Accounts from n8n
-
-1. In n8n, open the workflow.
-2. Click **Execute Workflow** (Manual Trigger).
-3. The **Run Clara Pipeline** node will:
-   - run `python3 /data/clara-agent-pipeline/run_pipeline.py` inside the container
-   - process all account folders under `clara-agent-pipeline/dataset/`
-   - write outputs under `clara-agent-pipeline/outputs/`
-
-You can then inspect:
-
-- per-account JSONs under `outputs/<account_id>/`
-- `outputs/task_tracker.json` for a run summary.
+- Per account: `clara-agent-pipeline/outputs/<account_id>/*.json`, `transcript.txt`, `transcript_onboarding.txt`.
+- Summary: `clara-agent-pipeline/outputs/task_tracker.json` (each account should show `pipeline_a: "success"`, `pipeline_b: "success"`).
 
 ---
 
 ## Matching the Assignment Requirements
 
 - **Zero-cost tools**
-  - LLM: Ollama + Mistral (local).
+  - LLM: Ollama + phi3:mini (local).
   - Transcription: Whisper (local).
   - Orchestrator: n8n (self-hosted via Docker).
   - Storage: local JSON files.

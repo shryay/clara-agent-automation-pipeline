@@ -1,0 +1,4 @@
+# Required for pipeline (extraction + agent spec + update).
+ollama>=0.3.0
+
+# Optional: only if you run transcription locally (pip install openai-whisper).
